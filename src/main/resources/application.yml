@@ -1,0 +1,31 @@
+# 服务端口（避免与Netty端口冲突）
+server:
+  port: 8082
+
+# Netty配置
+netty:
+  tcp:
+    port: 8081 # TCP服务端口
+  http:
+    port: 8080 # HTTP服务端口
+
+mqtt:
+  server:
+    port: 1883  # MQTT端口
+
+# 日志配置（便于查看接收数据）
+logging:
+  level:
+    com.sensor: INFO
+    io.netty: WARN # 降低Netty日志级别，避免干扰
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092  # Kafka地址（本地测试）
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer  # 直接发送对象
+      acks: 1  # 至少等待leader确认（单节点Kafka用1即可）
+      retries: 3  # 发送失败重试3次
+      batch-size: 16384  # 批量发送阈值（16KB）
+      buffer-memory: 33554432  # 缓冲区大小（32MB）
