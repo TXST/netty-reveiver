@@ -1,6 +1,6 @@
 # 服务端口（避免与Netty端口冲突）
-server:
-  port: 8082
+#server:
+#  port: 8082
 
 # Netty配置
 netty:
@@ -13,13 +13,15 @@ mqtt:
   server:
     port: 1883  # MQTT端口
 
-# 日志配置（便于查看接收数据）
+# 日志配置
 logging:
   level:
     com.sensor: INFO
     io.netty: WARN # 降低Netty日志级别，避免干扰
 
 spring:
+  application:
+    name: netty-receiver
   kafka:
     bootstrap-servers: localhost:9092  # Kafka地址（本地测试）
     producer:

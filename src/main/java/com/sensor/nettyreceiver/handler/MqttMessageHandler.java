@@ -22,10 +22,11 @@ import static io.netty.handler.codec.mqtt.MqttQoS.AT_MOST_ONCE;
 public class MqttMessageHandler extends SimpleChannelInboundHandler<MqttMessage> {
 
     @Autowired
-    private SensorKafkaProducer kafkaSender; // 复用现有Kafka发送逻辑（发送到sensor-data-parsed）
+    private SensorKafkaProducer kafkaSender;
 
-    @Autowired
-    private  ObjectMapper objectMapper; // JSON解析工具
+//    @Autowired
+//    private  ObjectMapper objectMapper; // JSON解析工具
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, MqttMessage msg) {
@@ -89,7 +90,7 @@ public class MqttMessageHandler extends SimpleChannelInboundHandler<MqttMessage>
             // 2. 转换为SensorData
             SensorData sensorData = objectMapper.readValue(jsonData, SensorData.class);
 
-            // 3. 发送到Kafka（复用现有KafkaSender，确保逻辑统一）
+            // 3. 发送到Kafka
             kafkaSender.send( sensorData);
             log.info("MQTT消息已转发到Kafka：{}", sensorData.getDeviceId());
 

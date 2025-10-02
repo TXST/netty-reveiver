@@ -10,7 +10,7 @@ import javax.annotation.Resource;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * 基于CompletableFuture的Kafka生产者（替代弃用的ListenableFuture）
+ * 基于CompletableFuture的Kafka生产者
  */
 @Slf4j
 @Component
@@ -27,7 +27,7 @@ public class SensorKafkaProducer {
     public void send(SensorData data) {
         // 用sendAsync替代send，返回CompletableFuture（非阻塞）
         CompletableFuture<SendResult<String, SensorData>> future =
-                kafkaTemplate.send(TOPIC, data.getDeviceId(), data);
+                kafkaTemplate.send(TOPIC, data);
 
         // 处理发送结果（成功/失败回调）
         future.whenComplete((result, ex) -> {

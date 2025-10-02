@@ -1,0 +1,17 @@
+
+spring:
+
+  # Kafka配置：适配Docker网络，用环境变量占位符
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}  # Docker内默认用Kafka容器名+29092
+
+# Netty/MQTT配置：Docker部署时端口需与docker-compose映射一致
+netty:
+  tcp:
+    port: 8081
+  http:
+    port: 8080
+
+mqtt:
+  server:
+    port: 1883

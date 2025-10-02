@@ -34,7 +34,7 @@ public class NettyServer {
     @Value("${netty.http.port:8080}")
     private int httpPort;
 
-    // 从Spring容器中注入处理器（关键）
+    // 从Spring容器中注入处理器
     @Autowired
     private TcpServerHandler tcpServerHandler;
 
@@ -59,7 +59,7 @@ public class NettyServer {
         ServerBootstrap tcpBootstrap = new ServerBootstrap()
                 .group(tcpBossGroup, tcpWorkerGroup)
                 .channel(NioServerSocketChannel.class)
-                .option(ChannelOption.SO_BACKLOG, 128)
+                .option(ChannelOption.SO_BACKLOG, 1024)
                 .childOption(ChannelOption.SO_KEEPALIVE, true)
                 .childHandler(new ChannelInitializer<SocketChannel>() {
                     @Override

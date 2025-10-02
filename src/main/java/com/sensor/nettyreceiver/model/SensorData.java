@@ -3,7 +3,7 @@ package com.sensor.nettyreceiver.model;
 import lombok.Data;
 
 /**
- * 传感器数据模型（通用格式，可扩展）
+ * 传感器数据模型
  */
 @Data
 public class SensorData {

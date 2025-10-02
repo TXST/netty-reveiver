@@ -5,12 +5,12 @@ target/
 # IDE 配置目录（IntelliJ IDEA 相关）
 .idea/
 
-# Maven 包装器相关（非必要提交）
+# Maven 包装器相关
 .mvn/
 mvnw
 mvnw.cmd
 
-# 帮助文档（可选排除，根据需求决定）
+# 帮助文档
 HELP.md
 
 # 先排除所有文件和目录
@@ -29,5 +29,5 @@ HELP.md
 
 # 保留 .gitignore 自身
 !.gitignore
-# 保留 .gitattributes（如果有特殊配置需要跟踪）
+# 保留 .gitattributes
 !.gitattributes

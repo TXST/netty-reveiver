@@ -27,7 +27,7 @@ import javax.annotation.PreDestroy;
 @Slf4j
 @Component
 public class MqttServer implements CommandLineRunner {
-    // 配置独立端口（如1883，默认MQTT端口），与现有TCP服务端口区分
+    // 配置独立端口（1883，默认MQTT端口），与现有TCP服务端口区分
     @Value("${mqtt.server.port:1883}")
     private int mqttPort;
 
