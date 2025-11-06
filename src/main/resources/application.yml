@@ -24,6 +24,9 @@ spring:
     name: netty-receiver
   kafka:
     bootstrap-servers: localhost:9092  # Kafka地址（本地测试）
+#    bootstrap-servers: 172.18.148.207:9092  # wsl
+    topics:
+      sensor-data: "sensor-data-ztb"
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer  # 直接发送对象

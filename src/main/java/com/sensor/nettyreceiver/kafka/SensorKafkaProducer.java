@@ -2,6 +2,7 @@ package com.sensor.nettyreceiver.kafka;
 
 import com.sensor.nettyreceiver.model.SensorData;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
@@ -19,7 +20,8 @@ public class SensorKafkaProducer {
     @Resource
     private KafkaTemplate<String, SensorData> kafkaTemplate;
 
-    private static final String TOPIC = "sensor-data-ztb";
+    @Value("${spring.kafka.topics.sensor-data}")
+    private String TOPIC;
 
     /**
      * 发送数据到Kafka（使用CompletableFuture处理回调）
